@@ -1,0 +1,16 @@
+# Render service manifest (placeholders). Replace <REPO_URL> if you want Render to auto-deploy from a Git repo.
+# For manual deploy, you can create a new Web Service in Render's dashboard and use these commands:
+#   Build Command: npm ci && npm run build
+#   Start Command: npm start
+services:
+  - type: web
+    name: feastflow-backend
+    env: node
+    plan: free
+    repo: "<REPO_URL or leave blank for manual upload>"
+    branch: main
+    region: oregon
+    buildCommand: "npm ci && npm run build"
+    startCommand: "npm start"
+    # If your server lives in a subdirectory, set `path` to that directory (e.g., path: server)
+    path: "/"
